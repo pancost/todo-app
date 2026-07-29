@@ -52,7 +52,7 @@ form.addEventListener('submit', (event) => {
       <input class="toggle-complete" type="checkbox" />
       <span>${text}</span>
     </label>
-    <button class="delete-btn" type="button" aria-label="Delete task">✕</button>
+    <button class="delete-btn" type="button" aria-label="Delete task: ${text}">✕</button>
   `;
 
   const toggle = item.querySelector('.toggle-complete');
