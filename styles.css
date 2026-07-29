@@ -7,10 +7,13 @@
   --accent: #6366f1;
   --accent-hover: #4f46e5;
   --accent-shadow: rgba(99, 102, 241, 0.35);
+  --accent-tint: rgba(99, 102, 241, 0.1);
   --muted-bg: #f8fafc;
   --border: #e2e8f0;
   --heading: #312e81;
   --delete-bg: #ef4444;
+  --delete-hover-bg: #fee2e2;
+  --delete-hover-border: #fecaca;
   --shadow: 0 24px 64px rgba(99, 102, 241, 0.28);
   --input-focus-ring: rgba(99, 102, 241, 0.18);
 }
@@ -24,10 +27,13 @@
   --accent: #818cf8;
   --accent-hover: #6366f1;
   --accent-shadow: rgba(129, 140, 248, 0.35);
+  --accent-tint: rgba(129, 140, 248, 0.1);
   --muted-bg: #0f172a;
   --border: #334155;
   --heading: #a5b4fc;
   --delete-bg: #f87171;
+  --delete-hover-bg: rgba(239, 68, 68, 0.15);
+  --delete-hover-border: rgba(239, 68, 68, 0.3);
   --shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
   --input-focus-ring: rgba(129, 140, 248, 0.18);
 }
@@ -205,7 +211,7 @@ li {
 
 li:hover {
   border-color: var(--accent);
-  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.1);
+  box-shadow: 0 2px 10px var(--accent-tint);
 }
 
 li.removing {
@@ -217,8 +223,8 @@ li.removing {
   0% {
     opacity: 1;
     transform: translateX(0) scale(1);
-    /* max-height must exceed the rendered li height (padding 13px*2 + ~18px line + border ≈ 50px) */
-    max-height: 60px;
+    /* max-height must safely exceed the rendered li height; set to 100px to accommodate future padding/font changes */
+    max-height: 100px;
     padding-top: 13px;
     padding-bottom: 13px;
     margin-bottom: 0;
@@ -308,14 +314,14 @@ li.completed span {
 }
 
 .delete-btn:hover {
-  background: #fee2e2;
+  background: var(--delete-hover-bg);
   color: var(--delete-bg);
-  border-color: #fecaca;
+  border-color: var(--delete-hover-border);
   transform: scale(1.12);
 }
 
 [data-theme="dark"] .delete-btn:hover {
-  background: rgba(239, 68, 68, 0.15);
+  background: var(--delete-hover-bg);
   color: var(--delete-bg);
-  border-color: rgba(239, 68, 68, 0.3);
+  border-color: var(--delete-hover-border);
 }
