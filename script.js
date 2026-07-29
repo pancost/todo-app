@@ -30,6 +30,15 @@ initTheme();
 const form = document.getElementById('todo-form');
 const input = document.getElementById('todo-input');
 const list = document.getElementById('todo-list');
+const emptyState = document.getElementById('empty-state');
+
+function updateEmptyState() {
+  if (emptyState) {
+    emptyState.style.display = list.children.length === 0 ? 'block' : 'none';
+  }
+}
+
+updateEmptyState();
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
@@ -43,7 +52,7 @@ form.addEventListener('submit', (event) => {
       <input class="toggle-complete" type="checkbox" />
       <span>${text}</span>
     </label>
-    <button class="delete-btn" type="button">Delete</button>
+    <button class="delete-btn" type="button" aria-label="Delete task">✕</button>
   `;
 
   const toggle = item.querySelector('.toggle-complete');
@@ -52,10 +61,15 @@ form.addEventListener('submit', (event) => {
   });
 
   item.querySelector('.delete-btn').addEventListener('click', () => {
-    item.remove();
+    item.classList.add('removing');
+    item.addEventListener('animationend', () => {
+      item.remove();
+      updateEmptyState();
+    }, { once: true });
   });
 
   list.appendChild(item);
+  updateEmptyState();
   input.value = '';
   input.focus();
 });
